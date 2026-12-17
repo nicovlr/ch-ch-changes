@@ -10,7 +10,7 @@
   "files": ["bin", "skills", "action.yml", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test"
   },
   "keywords": ["agent-skills", "claude-code", "codex", "elevenlabs", "podcast", "changelog", "release-notes", "github-action", "rss"],
   "author": "nicovlr",

@@ -1,0 +1,21 @@
+<!-- ch-ch-changes verified facts=6f355d6f8f0def9a kept=18 dropped=3 -->
+# Ep. 1: tiny-http v1.4.0
+
+HOST_A: You're listening to tiny-http. It has been a busy release. v1.4.0 is out. [refs: v1.4.0]
+HOST_B: Busy how? [refs: none]
+HOST_A: 47 commits from 3 people since v1.3.0. [refs: v1.3.0, v1.4.0]
+HOST_B: Fine. What's the headline? [refs: none]
+HOST_A: [excited] HTTP/2 support landed, from Ada Park. [refs: #205]
+HOST_B: Behind a flag, though. The commit says so. [refs: #205]
+HOST_A: And someone finally fixed the flaky test! [refs: #212]
+HOST_B: [laughs] PR #212! Lin Okafor found that the test raced the server shutdown. [refs: #212]
+HOST_A: It failed about one run in twenty. Not anymore. [refs: #212]
+HOST_B: Which commit, though? I want the SHA. [refs: none]
+HOST_A: 6dff37d. [refs: 6dff37d]
+HOST_B: [satisfied] Good. Why does it matter? [refs: none]
+HOST_A: A flaky test teaches everyone to ignore red builds. Now a red build means something again. [refs: #212]
+HOST_B: What else? [refs: none]
+HOST_A: Large request bodies now stream instead of sitting in memory. [refs: #214]
+HOST_B: And Node 16 is gone. Sam Rivera dropped it in PR #209. [refs: #209]
+HOST_A: Most of the churn was in src: 75 lines changed. [refs: v1.4.0]
+HOST_B: That's the release. Every line we said links to a commit. [refs: none]

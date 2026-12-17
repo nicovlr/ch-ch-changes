@@ -1,0 +1,906 @@
+{
+  "schema": 1,
+  "kind": "release",
+  "title": "Release v1.4.0",
+  "slug": "2026-12-03-release-v1-4-0",
+  "date": "2026-12-03T11:00:00Z",
+  "repos": [
+    {
+      "name": "acme/tiny-http",
+      "url": "https://github.com/acme/tiny-http"
+    }
+  ],
+  "range": {
+    "from": "v1.3.0",
+    "to": "v1.4.0"
+  },
+  "release": {
+    "tag": "v1.4.0",
+    "name": "v1.4.0",
+    "date": "2026-12-03T11:00:00Z",
+    "notes": "tiny-http 1.4.0: HTTP/2 behind a flag, streaming bodies, no more Node 16.",
+    "url": "https://github.com/acme/tiny-http/releases/tag/v1.4.0"
+  },
+  "stats": {
+    "commits": 47,
+    "merges": 0,
+    "authors": 3,
+    "files_changed": 11,
+    "insertions": 116,
+    "deletions": 0,
+    "prs": 4
+  },
+  "top_paths": [
+    {
+      "path": "src/",
+      "changes": 75
+    },
+    {
+      "path": "docs/",
+      "changes": 15
+    },
+    {
+      "path": "test/",
+      "changes": 15
+    },
+    {
+      "path": "README.md",
+      "changes": 9
+    },
+    {
+      "path": "package.json",
+      "changes": 2
+    }
+  ],
+  "people": [
+    {
+      "name": "Sam Rivera"
+    },
+    {
+      "name": "Lin Okafor"
+    },
+    {
+      "name": "Ada Park"
+    }
+  ],
+  "prs": [
+    {
+      "number": 205,
+      "repo": "acme/tiny-http",
+      "title": "Add HTTP/2 support",
+      "source": "commit",
+      "url": "https://github.com/acme/tiny-http/pull/205"
+    },
+    {
+      "number": 209,
+      "repo": "acme/tiny-http",
+      "title": "Drop Node 16 support",
+      "source": "commit",
+      "url": "https://github.com/acme/tiny-http/pull/209"
+    },
+    {
+      "number": 212,
+      "repo": "acme/tiny-http",
+      "title": "Fix flaky upload test",
+      "source": "commit",
+      "url": "https://github.com/acme/tiny-http/pull/212"
+    },
+    {
+      "number": 214,
+      "repo": "acme/tiny-http",
+      "title": "Stream large bodies instead of buffering",
+      "source": "commit",
+      "url": "https://github.com/acme/tiny-http/pull/214"
+    }
+  ],
+  "commits": [
+    {
+      "sha": "df360457256a4194a2c82468d6630393ab46030c",
+      "short": "df36045",
+      "author": "Sam Rivera",
+      "date": "2026-12-03T11:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "55fb34f9d39d13f8571b335fe453ed5bbfa3f2e0",
+      "short": "55fb34f",
+      "author": "Lin Okafor",
+      "date": "2026-12-03T10:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "5ef05eaee0521ceecce8fe55d19402f16b0471ef",
+      "short": "5ef05ea",
+      "author": "Ada Park",
+      "date": "2026-12-03T09:00:00Z",
+      "merge": false,
+      "subject": "Add keep-alive test",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/keepalive.test.js"
+      ]
+    },
+    {
+      "sha": "28be1dafd996e1e88a4af48b0a1f5d148d47cd52",
+      "short": "28be1da",
+      "author": "Sam Rivera",
+      "date": "2026-12-03T08:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "137f42599c195d3dfb50ad9b0e2956a5a147ffde",
+      "short": "137f425",
+      "author": "Lin Okafor",
+      "date": "2026-12-03T07:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "3a3a31fb4503f8ef192faab50d73841fa2d4452d",
+      "short": "3a3a31f",
+      "author": "Ada Park",
+      "date": "2026-12-03T06:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "9f9288b0fad860bbd1f27e06a493ee2f525c63ca",
+      "short": "9f9288b",
+      "author": "Sam Rivera",
+      "date": "2026-12-03T05:00:00Z",
+      "merge": false,
+      "subject": "Fix typo in README",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "2e92f1b596ab7bf5245dfe7315c36a0eb30b53f1",
+      "short": "2e92f1b",
+      "author": "Lin Okafor",
+      "date": "2026-12-03T04:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "b2db6294cfee74e2608bb1cbdd203e099edd3ef3",
+      "short": "b2db629",
+      "author": "Ada Park",
+      "date": "2026-12-03T03:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "2ff3887821ab53fea130fbaa82d20d91570f2df0",
+      "short": "2ff3887",
+      "author": "Sam Rivera",
+      "date": "2026-12-03T02:00:00Z",
+      "merge": false,
+      "subject": "Add keep-alive test",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/keepalive.test.js"
+      ]
+    },
+    {
+      "sha": "b6d1069d7f09340391e8a10d6b0e49c8b2dae460",
+      "short": "b6d1069",
+      "author": "Lin Okafor",
+      "date": "2026-12-03T01:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "0b82ef9ae68a336b263e6857ba2a4da56812627c",
+      "short": "0b82ef9",
+      "author": "Ada Park",
+      "date": "2026-12-03T00:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "a364e500ac976d19cec4476b9a819e7821905bc0",
+      "short": "a364e50",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T23:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "8220e5fcd1ee4ba902d62ed65bdaeeae92f7348a",
+      "short": "8220e5f",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T22:00:00Z",
+      "merge": false,
+      "subject": "Fix typo in README",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "aa3f1515c7748729348a1a068040be8e2fc111c3",
+      "short": "aa3f151",
+      "author": "Ada Park",
+      "date": "2026-12-02T21:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "85eeb4071a9dff297f301df956d495feb4f96e6c",
+      "short": "85eeb40",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T20:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "2d5e0c0bb2826eec36254d0548d9858bb3bab7ba",
+      "short": "2d5e0c0",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T19:00:00Z",
+      "merge": false,
+      "subject": "Add keep-alive test",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/keepalive.test.js"
+      ]
+    },
+    {
+      "sha": "e52e39ea5210519429eec36f54f51c1bc0dcbad4",
+      "short": "e52e39e",
+      "author": "Ada Park",
+      "date": "2026-12-02T18:00:00Z",
+      "merge": false,
+      "subject": "Stream large bodies instead of buffering (#214)",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [
+        214
+      ],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/body.js"
+      ]
+    },
+    {
+      "sha": "b63bdac99f75287b38de39d61f918e3fd76128fd",
+      "short": "b63bdac",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T17:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "8a647833026006ab11da3f3f44be6aa4a7c885ba",
+      "short": "8a64783",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T16:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "571312b565fd784f9480e9ac859a15aa42ac37b0",
+      "short": "571312b",
+      "author": "Ada Park",
+      "date": "2026-12-02T15:00:00Z",
+      "merge": false,
+      "subject": "Fix typo in README",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "9fe7cabd1941d8fbadbadde5e7ea742f90f7e1d6",
+      "short": "9fe7cab",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T14:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "a8a224d6bb574a9d84910fd189b407a11fbfe052",
+      "short": "a8a224d",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T13:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "b3e46e8c75e5fa5fcbaca1aebdf3d1c12ffc9670",
+      "short": "b3e46e8",
+      "author": "Ada Park",
+      "date": "2026-12-02T12:00:00Z",
+      "merge": false,
+      "subject": "Add keep-alive test",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/keepalive.test.js"
+      ]
+    },
+    {
+      "sha": "4167bf80baab239c7e09a700588cde810d983279",
+      "short": "4167bf8",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T11:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "6002fcc113fd78e4e066fef2f7d122c3c56ca422",
+      "short": "6002fcc",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T10:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "82e16bd4ad89c1f281319d7391444bf916540d62",
+      "short": "82e16bd",
+      "author": "Ada Park",
+      "date": "2026-12-02T09:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "6dff37db5d73314763e06576d527ca9a06c302e0",
+      "short": "6dff37d",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T08:00:00Z",
+      "merge": false,
+      "subject": "Fix flaky upload test (#212)",
+      "body": "The test raced the server shutdown. It failed about one run in twenty.",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [
+        212
+      ],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/upload.test.js"
+      ]
+    },
+    {
+      "sha": "d2c4934f2afcc62c8b6f507f317ca6629ece58ae",
+      "short": "d2c4934",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T07:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "2f5c5c94a49e9413113f6571f851c8055ec1052b",
+      "short": "2f5c5c9",
+      "author": "Ada Park",
+      "date": "2026-12-02T06:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "4551679ee524d6311c4fcad7b9c8a126735e2b2f",
+      "short": "4551679",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T05:00:00Z",
+      "merge": false,
+      "subject": "Add keep-alive test",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "test/keepalive.test.js"
+      ]
+    },
+    {
+      "sha": "3a57ca1851e004aee312beb5bdabb086c462277a",
+      "short": "3a57ca1",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T04:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "37e4a6120fac52b4c836bcd06dca785a363aedf9",
+      "short": "37e4a61",
+      "author": "Ada Park",
+      "date": "2026-12-02T03:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "a5e81b6a15fada3c9bfa84ce923eedf5294e3b97",
+      "short": "a5e81b6",
+      "author": "Sam Rivera",
+      "date": "2026-12-02T02:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "a20925fd0a0cefbeabd18054e6c80547666e33ee",
+      "short": "a20925f",
+      "author": "Lin Okafor",
+      "date": "2026-12-02T01:00:00Z",
+      "merge": false,
+      "subject": "Fix typo in README",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "fef1885c8bf8b56ca8c5b4a18165fa25815565f5",
+      "short": "fef1885",
+      "author": "Ada Park",
+      "date": "2026-12-02T00:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "f3bb545f1b0144172d7b09748fda7d03ab30df13",
+      "short": "f3bb545",
+      "author": "Sam Rivera",
+      "date": "2026-12-01T23:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "f5492271aff20873e7eb64a02f6805cd27a9db1f",
+      "short": "f549227",
+      "author": "Sam Rivera",
+      "date": "2026-12-01T22:00:00Z",
+      "merge": false,
+      "subject": "Drop Node 16 support (#209)",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [
+        209
+      ],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "package.json"
+      ]
+    },
+    {
+      "sha": "b0430bd5f9e549a70f4554974af00c89565762b9",
+      "short": "b0430bd",
+      "author": "Ada Park",
+      "date": "2026-12-01T21:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "6928840b16f42f7ac222c5c87f18951ca881b1db",
+      "short": "6928840",
+      "author": "Sam Rivera",
+      "date": "2026-12-01T20:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    },
+    {
+      "sha": "b5595e636f4bc882815146e3936cb4b3e61eb736",
+      "short": "b5595e6",
+      "author": "Lin Okafor",
+      "date": "2026-12-01T19:00:00Z",
+      "merge": false,
+      "subject": "Tidy router",
+      "body": "",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/router.js"
+      ]
+    },
+    {
+      "sha": "6d3b7cfdc113682fd4df10b1a7532de58a721137",
+      "short": "6d3b7cf",
+      "author": "Ada Park",
+      "date": "2026-12-01T18:00:00Z",
+      "merge": false,
+      "subject": "Fix typo in README",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "729c72ce9b670ce9c352f00a84a8db1bf6d18d93",
+      "short": "729c72c",
+      "author": "Sam Rivera",
+      "date": "2026-12-01T17:00:00Z",
+      "merge": false,
+      "subject": "Rename internal helper",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/util.js"
+      ]
+    },
+    {
+      "sha": "b47cc00879e06dc3b4caf4886857cc76817c2969",
+      "short": "b47cc00",
+      "author": "Lin Okafor",
+      "date": "2026-12-01T16:00:00Z",
+      "merge": false,
+      "subject": "Clean up error messages",
+      "body": "",
+      "files": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/errors.js"
+      ]
+    },
+    {
+      "sha": "77b674e3cf03ebe0a7bad8752fcdb98b90441eab",
+      "short": "77b674e",
+      "author": "Ada Park",
+      "date": "2026-12-01T15:00:00Z",
+      "merge": false,
+      "subject": "Add HTTP/2 support (#205)",
+      "body": "Behind a flag for now.",
+      "files": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "prs": [
+        205
+      ],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/http2.js"
+      ]
+    },
+    {
+      "sha": "5366af44be6a486b4c1351573500204190a1659f",
+      "short": "5366af4",
+      "author": "Sam Rivera",
+      "date": "2026-12-01T14:00:00Z",
+      "merge": false,
+      "subject": "Update docs",
+      "body": "",
+      "files": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "docs/guide.md"
+      ]
+    },
+    {
+      "sha": "0c3fd8d2e12ed8cbb821d1baaa59a41268b0c64c",
+      "short": "0c3fd8d",
+      "author": "Lin Okafor",
+      "date": "2026-12-01T13:00:00Z",
+      "merge": false,
+      "subject": "Refactor header parsing",
+      "body": "",
+      "files": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "prs": [],
+      "repo": "acme/tiny-http",
+      "top_files": [
+        "src/headers.js"
+      ]
+    }
+  ],
+  "warnings": []
+}

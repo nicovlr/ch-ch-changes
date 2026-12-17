@@ -1,0 +1,39 @@
+{
+  "title": "Ep. 1: tiny-http v1.4.0",
+  "kept": 18,
+  "dropped": [
+    {
+      "lineNo": 18,
+      "speaker": "HOST_A",
+      "text": "HOST_A: It also makes uploads 40% faster. [refs: #214]",
+      "reasons": [
+        "number 40 is not in facts for the cited refs"
+      ]
+    },
+    {
+      "lineNo": 19,
+      "speaker": "HOST_B",
+      "text": "HOST_B: Says who? And thanks to Bob for the review, I guess. [refs: #214]",
+      "reasons": [
+        "unknown name \"Bob\""
+      ]
+    },
+    {
+      "lineNo": 20,
+      "speaker": "HOST_A",
+      "text": "HOST_A: Plus PR #230 adds WebSockets. [refs: #230]",
+      "reasons": [
+        "unknown ref \"#230\"",
+        "text mentions unknown PR \"#230\"",
+        "unknown name \"WebSockets\""
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "lineNo": 0,
+      "message": "only 768 characters kept: under 1.5 minutes of audio"
+    }
+  ],
+  "characters": 768
+}
