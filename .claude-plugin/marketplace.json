@@ -1,0 +1,15 @@
+{
+  "name": "ch-ch-changes",
+  "owner": {
+    "name": "nicovlr",
+    "url": "https://github.com/nicovlr"
+  },
+  "description": "A podcast about your commits, for Claude Code and Codex.",
+  "plugins": [
+    {
+      "name": "ch-ch-changes",
+      "source": "./",
+      "description": "A release, a PR or your week becomes a two-host podcast episode (ElevenLabs). Every line cites a commit and is checked against git."
+    }
+  ]
+}
