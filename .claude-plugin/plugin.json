@@ -3,7 +3,7 @@
   "name": "ch-ch-changes",
   "displayName": "ch-ch-changes",
   "version": "0.1.0",
-  "description": "Your repo has a radio show. A release, a PR or your week becomes a 2 to 5 minute two-host podcast episode, voiced by ElevenLabs Text to Dialogue. Facts come from git; every line cites a commit or PR and is checked before it is voiced. RSS feed for GitHub Pages. Node, no dependencies, no ffmpeg.",
+  "description": "Turns a release, a PR or a week of commits into a two-voice podcast episode with ElevenLabs Text to Dialogue. Each line cites a commit or PR and is checked against git before it is voiced. RSS feed for GitHub Pages. Node, no dependencies.",
   "author": {
     "name": "nicovlr",
     "url": "https://github.com/nicovlr"
@@ -11,5 +11,17 @@
   "homepage": "https://github.com/nicovlr/ch-ch-changes",
   "repository": "https://github.com/nicovlr/ch-ch-changes",
   "license": "MIT",
-  "keywords": ["podcast", "elevenlabs", "text-to-dialogue", "changelog", "release-notes", "git", "github-pages", "rss", "agent-skills", "claude-code", "codex"]
+  "keywords": [
+    "podcast",
+    "elevenlabs",
+    "text-to-dialogue",
+    "changelog",
+    "release-notes",
+    "git",
+    "github-pages",
+    "rss",
+    "agent-skills",
+    "claude-code",
+    "codex"
+  ]
 }

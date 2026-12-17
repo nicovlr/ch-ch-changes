@@ -1,19 +1,40 @@
 {
   "name": "ch-ch-changes",
   "version": "0.1.0",
-  "description": "Your repo has a radio show: a release, PR or week becomes a two-host podcast episode (ElevenLabs Text to Dialogue), every line checked against git and linked to a commit.",
+  "description": "Turns a release, a PR or a week of commits into a two-voice podcast episode with ElevenLabs Text to Dialogue. Each line cites a commit or PR and is checked against git before it is voiced. RSS feed for GitHub Pages. Node, no dependencies.",
   "type": "module",
   "bin": {
     "ch-ch-changes": "bin/cccc.js",
     "cccc": "bin/cccc.js"
   },
-  "files": ["bin", "skills", "action.yml", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
+  "files": [
+    "bin",
+    "skills",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test"
   },
-  "keywords": ["agent-skills", "claude-code", "codex", "elevenlabs", "podcast", "changelog", "release-notes", "github-action", "rss"],
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "elevenlabs",
+    "podcast",
+    "changelog",
+    "release-notes",
+    "github-action",
+    "rss"
+  ],
   "author": "nicovlr",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/nicovlr/ch-ch-changes" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nicovlr/ch-ch-changes"
+  }
 }

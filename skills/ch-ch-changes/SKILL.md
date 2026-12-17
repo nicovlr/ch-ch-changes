@@ -13,7 +13,7 @@ allowed-tools:
   - Bash(node "${CLAUDE_SKILL_DIR}/scripts/cccc.js" feed *)
 ---
 
-# ch-ch-changes: your repo has a radio show
+# ch-ch-changes
 
 Two hosts talk through what changed. You write their lines. The tool makes sure they only say
 what git says, then ElevenLabs voices it.

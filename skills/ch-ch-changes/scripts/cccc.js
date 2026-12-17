@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ch-ch-changes: your repo has a radio show.
+// ch-ch-changes: release, PR or week of commits to a podcast episode.
 // collect -> (your coding agent writes script.md) -> verify -> render -> feed
 import { readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

@@ -4,12 +4,12 @@
     "name": "nicovlr",
     "url": "https://github.com/nicovlr"
   },
-  "description": "A podcast about your commits, for Claude Code and Codex.",
+  "description": "Turns a release, PR or week of commits into a podcast episode.",
   "plugins": [
     {
       "name": "ch-ch-changes",
       "source": "./",
-      "description": "A release, a PR or your week becomes a two-host podcast episode (ElevenLabs). Every line cites a commit and is checked against git."
+      "description": "Turns a release, a PR or a week of commits into a two-voice podcast episode with ElevenLabs Text to Dialogue. Each line cites a commit or PR and is checked against git before it is voiced. RSS feed for GitHub Pages. Node, no dependencies."
     }
   ]
 }
