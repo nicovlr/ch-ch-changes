@@ -66,8 +66,8 @@ test('a claim needs refs; banter does not', () => {
 });
 
 test('drops unknown speakers and keeps the title', () => {
-  const r = verifyScript('# Ep. 1: tiny-http\nGUEST: hello [refs: none]\nHOST_A: Hi. [refs: none]', factsText);
-  assert.equal(r.title, 'Ep. 1: tiny-http');
+  const r = verifyScript('# tiny-http\nGUEST: hello [refs: none]\nHOST_A: Hi. [refs: none]', factsText);
+  assert.equal(r.title, 'tiny-http');
   assert.equal(r.kept.length, 1);
   assert.match(r.dropped[0].reasons[0], /unknown speaker/);
 });

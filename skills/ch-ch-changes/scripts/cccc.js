@@ -24,7 +24,7 @@ const HELP = `ch-ch-changes (alias cccc): turn a release, a PR or your week into
 
   cccc render <script.verified.md> --dry-run      characters and estimated cost, no API call
   cccc render <script.verified.md> [--engine dialogue|studio] [--voice-a id] [--voice-b id]
-      [--model eleven_v3] [--seed n] [--language en] [--max-usd 1]
+      [--model eleven_v3] [--seed n] [--language en] [--max-usd 1] [--stitch]
       -> episode.mp3 + transcript.html + episode.json   (needs ELEVENLABS_API_KEY)
 
   cccc feed [--episodes episodes] [--docs docs] [--base-url https://you.github.io/repo/]
@@ -34,7 +34,7 @@ const HELP = `ch-ch-changes (alias cccc): turn a release, a PR or your week into
 Settings can also live in ./ch-ch-changes.json (title, author, baseUrl, hosts.HOST_A.voice, ...).
 `;
 
-const BOOLEANS = ['dryRun', 'gh', 'strict', 'unverified', 'help', 'explicit'];
+const BOOLEANS = ['dryRun', 'gh', 'strict', 'unverified', 'help', 'explicit', 'stitch'];
 
 function ghAvailable(cwd) {
   try { run('gh', ['--version'], { cwd }); return ghRunner(cwd); } catch { return null; }
@@ -91,7 +91,7 @@ export async function main(argv = process.argv.slice(2), io = {}) {
     if (!script) throw new Error('render <script.verified.md>');
     await render(at(script), {
       dryRun: a.dryRun, engine: a.engine, voiceA: a.voiceA, voiceB: a.voiceB, model: a.model, seed: a.seed,
-      language: a.language, maxUsd: a.maxUsd, unverified: a.unverified, durationScale: a.durationScale,
+      language: a.language, maxUsd: a.maxUsd, stitch: a.stitch, unverified: a.unverified, durationScale: a.durationScale,
       factsPath: a.facts ? at(a.facts) : undefined, config, env, log, fetchImpl: io.fetch, sleep: io.sleep,
     });
     return 0;

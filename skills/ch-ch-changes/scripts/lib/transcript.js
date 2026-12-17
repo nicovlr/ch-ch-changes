@@ -28,7 +28,7 @@ export function transcriptHtml({ title, facts, index, lines, hostNames, engine =
         ? `<a href="${escapeHtml(link.href)}" title="${escapeHtml(link.title || '')}">${escapeHtml(link.label)}</a>`
         : `<span title="${escapeHtml(link.title || '')}">${escapeHtml(link.label)}</span>`;
     }).join('');
-    return `<p class="line ${l.speaker}"><span class="who">${escapeHtml(hostNames[l.speaker] || l.speaker)}</span>${text}${refs ? `<span class="refs">${refs}</span>` : ''}</p>`;
+    return `<p class="line ${l.speaker}"><span class="who">${escapeHtml(hostNames[l.speaker] || l.speaker)}</span> ${text}${refs ? `<span class="refs">${refs}</span>` : ''}</p>`;
   }).join('\n');
   const repos = (facts.repos || []).map((r) => (r.url ? `<a href="${escapeHtml(r.url)}">${escapeHtml(r.name)}</a>` : escapeHtml(r.name))).join(', ');
   const note = engine === 'studio'

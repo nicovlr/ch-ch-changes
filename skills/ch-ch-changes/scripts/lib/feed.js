@@ -1,5 +1,5 @@
 // feed: copies rendered episodes into docs/ and rebuilds docs/feed.xml and docs/index.html.
-// RSS 2.0 + Apple's itunes namespace (https://help.apple.com/itc/podcasts_connect/#/itcb54353390)
+// RSS 2.0 + the itunes namespace Apple reads (https://podcasters.apple.com/support/823-podcast-requirements)
 // + Podcasting 2.0 podcast:transcript (https://podcastindex.org/namespace/1.0#transcript).
 // docs/episodes/<slug>/episode.json is the source of truth, so old episodes survive even
 // when episodes/ is not committed.
@@ -70,7 +70,8 @@ export function makeCoverPng(size = 1400) {
     for (let x = 0; x < size; x++) {
       let c = bg;
       const k = Math.floor((x - margin) / slot);
-      if (k >= 0 && k < bars && x - margin - k * slot < barW && Math.abs(y - mid) <= heights[k] * inner * 0.3) c = colors[k];
+      const off = x - margin - k * slot - (slot - barW) / 2;
+      if (k >= 0 && k < bars && off >= 0 && off < barW && Math.abs(y - mid) <= heights[k] * inner * 0.3) c = colors[k];
       if ((x - dot.x) ** 2 + (y - dot.y) ** 2 <= dot.r ** 2) c = red;
       const o = y * row + 1 + x * 3;
       raw[o] = c[0];
@@ -92,6 +93,8 @@ export function makeCoverPng(size = 1400) {
 }
 
 // ---------- feed ----------
+// Episode numbers come from the feed's order, so drop any number the script title carried.
+export const bareTitle = (t) => String(t || '').replace(/^\s*(ep\.?|episode)\s*\d+\s*[:.\-]\s*/i, '');
 const enc = (slug) => slug.split('/').map(encodeURIComponent).join('/');
 
 export function buildFeedXml({ channel, episodes }) {
@@ -100,7 +103,7 @@ export function buildFeedXml({ channel, episodes }) {
     const dir = `${base}episodes/${enc(e.slug)}/`;
     const desc = `${e.summary || ''}\n\nTranscript with links to every cited commit: ${dir}transcript.html`;
     return `    <item>
-      <title>${escapeXml(`Ep. ${e.number}: ${e.title}`)}</title>
+      <title>${escapeXml(`Ep. ${e.number}: ${bareTitle(e.title)}`)}</title>
       <description>${escapeXml(desc)}</description>
       <link>${escapeXml(`${dir}transcript.html`)}</link>
       <guid isPermaLink="false">${escapeXml(`ch-ch-changes:${(e.repos?.[0]?.name) || 'repo'}:${e.slug}`)}</guid>
@@ -143,7 +146,7 @@ export function buildIndexHtml({ channel, episodes }) {
   const list = [...episodes].reverse().map((e) => {
     const dir = `episodes/${enc(e.slug)}/`;
     const date = new Date(e.published_at).toISOString().slice(0, 10);
-    return `<article><h2>Ep. ${e.number}: ${escapeHtml(e.title)}</h2>
+    return `<article><h2>Ep. ${e.number}: ${escapeHtml(bareTitle(e.title))}</h2>
 <p class="meta">${date} · ${hms(e.duration_seconds).replace(/^00:/, '')} · <a href="${dir}transcript.html">transcript with commit links</a></p>
 <audio controls preload="none" src="${dir}episode.mp3"></audio></article>`;
   }).join('\n');

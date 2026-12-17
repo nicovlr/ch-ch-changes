@@ -42,7 +42,7 @@ If `stats.commits` is 0, stop and tell the user there is nothing to talk about.
 Format, one spoken line per line:
 
 ```
-# Ep. 12: tiny-http v1.4.0
+# tiny-http v1.4.0
 
 HOST_A: 47 commits from 3 people since v1.3.0. [refs: v1.3.0, v1.4.0]
 HOST_B: Fine. What's the headline? [refs: none]
@@ -58,6 +58,8 @@ The hosts:
 
 Length: speech runs about 15 characters a second. A PR: 1,500 to 2,500 characters. A release
 or a week: 2,500 to 4,000 (about 3 to 4.5 minutes). Never over 4,500 unless asked.
+
+The `#` line is the episode title. Leave out the episode number: the feed numbers episodes.
 
 Shape: a one-line cold open with the biggest change, the headline numbers, three to five
 segments on the PRs or commits that matter most (what changed, then HOST_B asks why it

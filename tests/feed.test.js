@@ -23,7 +23,7 @@ function episode(root, slug, publishedAt, title) {
 test('builds a well-formed RSS 2.0 feed with iTunes and Podcasting 2.0 tags', () => {
   const root = mkdtempSync(join(tmpdir(), 'cccc-feed-'));
   const bytes = episode(root, '2026-12-03-release-v1-4-0', '2026-12-03T12:00:00.000Z', 'Release v1.4.0');
-  episode(root, '2026-12-10-week-me', '2026-12-10T12:00:00.000Z', 'My week & more');
+  episode(root, '2026-12-10-week-me', '2026-12-10T12:00:00.000Z', 'Ep. 7: My week & more');
   const { episodes } = publish({ episodesDir: join(root, 'episodes'), docsDir: join(root, 'docs'), baseUrl: 'https://acme.github.io/tiny-http', log: () => {} });
   assert.equal(episodes.length, 2);
   const xml = readFileSync(join(root, 'docs', 'feed.xml'), 'utf8');

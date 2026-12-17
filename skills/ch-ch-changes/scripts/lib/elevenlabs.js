@@ -31,9 +31,10 @@ const toBuffer = async (res) => Buffer.from(await res.arrayBuffer());
 // https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
 // Body: inputs [{text, voice_id}], model_id (default eleven_v3), seed (0..4294967295),
 // language_code, apply_text_normalization; query: output_format.
-// previous_request_ids exists for continuity, but request stitching "is not available
-// for the eleven_v3 model" (https://elevenlabs.io/docs/developers/guides/cookbooks/text-to-speech/request-stitching),
-// so it is only sent for other models.
+// previous_request_ids (max 3, read from the "request-id" response header) exists for
+// continuity, but request stitching "is not available for the eleven_v3 model"
+// (https://elevenlabs.io/docs/developers/guides/cookbooks/text-to-speech/request-stitching),
+// so it is off by default and never sent with eleven_v3 (render --stitch turns it on).
 export async function textToDialogue({
   apiKey, inputs, modelId = DEFAULT_MODEL, outputFormat = DEFAULT_FORMAT, seed, languageCode,
   previousRequestIds, fetchImpl = globalThis.fetch, baseUrl = API, sleep = (ms) => new Promise((r) => setTimeout(r, ms)),

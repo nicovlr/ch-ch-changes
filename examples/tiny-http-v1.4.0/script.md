@@ -1,4 +1,4 @@
-# Ep. 1: tiny-http v1.4.0
+# tiny-http v1.4.0
 
 HOST_A: You're listening to tiny-http. It has been a busy release. v1.4.0 is out. [refs: v1.4.0]
 HOST_B: Busy how? [refs: none]

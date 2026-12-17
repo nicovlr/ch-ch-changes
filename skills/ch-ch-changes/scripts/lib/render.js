@@ -85,7 +85,7 @@ export async function render(scriptPath, opts = {}) {
     const ids = [];
     for (const [i, chunk] of p.chunks.entries()) {
       log(`Request ${i + 1}/${p.chunks.length} (${countChars(chunk)} characters)...`);
-      const r = await textToDialogue({ ...common, inputs: chunk, modelId: model, outputFormat, seed: opts.seed ?? 4242, languageCode: opts.language, previousRequestIds: ids });
+      const r = await textToDialogue({ ...common, inputs: chunk, modelId: model, outputFormat, seed: opts.seed ?? 4242, languageCode: opts.language, previousRequestIds: opts.stitch ? ids : undefined });
       audios.push(r.audio);
       if (r.requestId) ids.push(r.requestId);
     }

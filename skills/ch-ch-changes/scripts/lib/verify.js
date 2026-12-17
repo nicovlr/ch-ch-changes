@@ -132,11 +132,15 @@ export function checkLine(index, line, opts = {}) {
   if (!SPEAKERS.includes(line.speaker)) reasons.push(`unknown speaker "${line.speaker}" (use ${SPEAKERS.join(' or ')})`);
 
   const allowed = new Set(index.global);
+  const citedHits = [];
   for (const r of line.refs) {
     const hit = resolveRef(index, r);
     if (hit.error) reasons.push(hit.error);
-    else if (hit.kind !== 'none') entityNumbers(index, hit, allowed);
+    else if (hit.kind !== 'none') { citedHits.push(hit); entityNumbers(index, hit, allowed); }
   }
+  // An inline "#212" or SHA that matches a cited ref is that ref (matters when two repos share numbers).
+  const fromCited = (word) => citedHits.find((h) => (h.kind === 'pr' && `#${h.entity.number}` === word)
+    || (h.kind === 'commit' && h.entity.sha.startsWith(word.toLowerCase())));
 
   let claims = 0;
   const tokens = stripAudioTags(line.text).split(/\s+/).filter(Boolean);
@@ -152,7 +156,7 @@ export function checkLine(index, line, opts = {}) {
     let m = word.match(/^(?:([\w.-]+\/[\w.-]+))?#(\d+)$/);
     if (m) {
       claims++;
-      const hit = resolveRef(index, word);
+      const hit = fromCited(word) || resolveRef(index, word);
       if (hit.error) reasons.push(`text mentions ${hit.error.replace(/^unknown ref/, 'unknown PR')}`);
       else entityNumbers(index, hit, allowed);
       continue;
@@ -165,7 +169,7 @@ export function checkLine(index, line, opts = {}) {
     }
     if (/^[0-9a-f]{7,40}$/i.test(word) && /\d/.test(word) && /[a-f]/i.test(word)) {
       claims++;
-      const hit = resolveRef(index, word);
+      const hit = fromCited(word) || resolveRef(index, word);
       if (hit.error) reasons.push(`text mentions ${hit.error.replace(/^unknown ref/, 'unknown commit')}`);
       else entityNumbers(index, hit, allowed);
       continue;
