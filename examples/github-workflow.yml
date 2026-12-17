@@ -1,0 +1,40 @@
+# Copy to .github/workflows/podcast.yml in your repo.
+# Secrets: ELEVENLABS_API_KEY, and ANTHROPIC_API_KEY if Claude should write the script.
+# Then Settings > Pages > Deploy from a branch > main, /docs.
+name: Podcast
+
+on:
+  release:
+    types: [published]
+  # A weekly show instead (or as well): every Friday at 17:00 UTC.
+  # schedule:
+  #   - cron: '0 17 * * 5'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to make an episode about
+        required: true
+
+permissions:
+  contents: write
+
+concurrency: podcast
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history and tags, so collect can find the previous release
+
+      - uses: nicovlr/ch-ch-changes@main
+        with:
+          mode: ${{ github.event_name == 'schedule' && 'week' || 'release' }}
+          target: ${{ github.event.release.tag_name || inputs.tag }}
+          elevenlabs-api-key: ${{ secrets.ELEVENLABS_API_KEY }}
+          # Option 1: Claude writes the script in CI (costs Anthropic tokens each run).
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Option 2: no LLM in CI. Write the script locally before tagging and commit it:
+          # script: podcast/next-episode.md
+          max-usd: '1'

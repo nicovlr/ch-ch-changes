@@ -1,0 +1,165 @@
+name: ch-ch-changes
+description: Turn a release, a PR or a week of commits into a two-host podcast episode and publish it to a GitHub Pages RSS feed.
+author: nicovlr
+branding:
+  icon: radio
+  color: orange
+
+# Writing the script needs an LLM. Two ways:
+#  1. anthropic-api-key set: anthropics/claude-code-action writes the script with this repo's
+#     skill. Costs Anthropic tokens on every run and puts an API key in CI.
+#  2. script set: you (or your agent) write the script before tagging and commit it. No LLM
+#     in CI, and you read the script before anyone hears it.
+# Either way the script goes through verify before a single character is voiced.
+
+inputs:
+  mode:
+    description: release, pr or week
+    default: release
+  target:
+    description: Tag (release) or PR number (pr). Defaults to the event's tag or PR.
+    default: ''
+  script:
+    description: Path to a pre-written script.md. If empty, Claude writes one (needs anthropic-api-key).
+    default: ''
+  anthropic-api-key:
+    description: Anthropic API key for claude-code-action. Only used when script is empty.
+    default: ''
+  elevenlabs-api-key:
+    description: ElevenLabs API key.
+    required: true
+  max-usd:
+    description: Refuse to render if the estimated ElevenLabs cost is higher than this.
+    default: '1'
+  voice-a:
+    description: ElevenLabs voice id for HOST_A (Hype). Empty = default.
+    default: ''
+  voice-b:
+    description: ElevenLabs voice id for HOST_B (Receipts). Empty = default.
+    default: ''
+  docs-dir:
+    description: Folder served by GitHub Pages.
+    default: docs
+  base-url:
+    description: Public URL of that folder. Empty = https://<owner>.github.io/<repo>/
+    default: ''
+  publish-branch:
+    description: Branch that holds docs-dir. Empty = the default branch.
+    default: ''
+  commit:
+    description: Commit and push the new episode to publish-branch.
+    default: 'true'
+  since:
+    description: Week mode only, passed to git log --since.
+    default: 7 days ago
+  github-token:
+    description: Token for gh and for claude-code-action.
+    default: ${{ github.token }}
+
+outputs:
+  episode-dir:
+    description: Folder with facts.json, script, episode.mp3 and transcript.html.
+    value: ${{ steps.collect.outputs.dir }}
+  feed-url:
+    description: URL of the podcast feed.
+    value: ${{ steps.publish.outputs.feed }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - id: collect
+      shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+        TARGET: ${{ inputs.target || github.event.release.tag_name || github.event.pull_request.number }}
+        SINCE: ${{ inputs.since }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        cccc="$GITHUB_ACTION_PATH/skills/ch-ch-changes/scripts/cccc.js"
+        rm -rf .ch-ch-changes
+        case "$MODE" in
+          release) node "$cccc" collect release "${TARGET:-$GITHUB_REF_NAME}" --out .ch-ch-changes ;;
+          pr)      node "$cccc" collect pr "$TARGET" --out .ch-ch-changes ;;
+          week)    node "$cccc" collect week --since "$SINCE" --out .ch-ch-changes ;;
+          *) echo "mode must be release, pr or week"; exit 1 ;;
+        esac
+        dir="$(dirname "$(ls -t .ch-ch-changes/*/facts.json | head -1)")"
+        echo "dir=$dir" >> "$GITHUB_OUTPUT"
+
+    - if: inputs.script != ''
+      shell: bash
+      env:
+        SCRIPT: ${{ inputs.script }}
+        DIR: ${{ steps.collect.outputs.dir }}
+      run: cp "$SCRIPT" "$DIR/script.md"
+
+    - if: inputs.script == '' && inputs.anthropic-api-key != ''
+      uses: anthropics/claude-code-action@v1
+      with:
+        anthropic_api_key: ${{ inputs.anthropic-api-key }}
+        github_token: ${{ inputs.github-token }}
+        prompt: |
+          Read ${{ github.action_path }}/skills/ch-ch-changes/SKILL.md and do steps 2 and 3 only.
+          CCCC is `node ${{ github.action_path }}/skills/ch-ch-changes/scripts/cccc.js`.
+          Facts: ${{ steps.collect.outputs.dir }}/facts.json.
+          Write ${{ steps.collect.outputs.dir }}/script.md, run verify on it, fix cut lines and verify again
+          until nothing is cut or only lines you chose to drop remain.
+          Do not render, do not touch facts.json, do not commit.
+        claude_args: --allowedTools "Read,Write,Edit,Bash(node:*)"
+
+    - shell: bash
+      env:
+        DIR: ${{ steps.collect.outputs.dir }}
+      run: |
+        set -euo pipefail
+        if [ ! -f "$DIR/script.md" ]; then
+          echo "::error::No script. Set the script input, or anthropic-api-key so Claude writes one."
+          exit 1
+        fi
+        node "$GITHUB_ACTION_PATH/skills/ch-ch-changes/scripts/cccc.js" verify "$DIR/script.md"
+
+    - shell: bash
+      env:
+        DIR: ${{ steps.collect.outputs.dir }}
+        ELEVENLABS_API_KEY: ${{ inputs.elevenlabs-api-key }}
+        CCCC_VOICE_A: ${{ inputs.voice-a }}
+        CCCC_VOICE_B: ${{ inputs.voice-b }}
+        MAX_USD: ${{ inputs.max-usd }}
+      run: node "$GITHUB_ACTION_PATH/skills/ch-ch-changes/scripts/cccc.js" render "$DIR/script.verified.md" --max-usd "$MAX_USD"
+
+    - id: publish
+      shell: bash
+      env:
+        DOCS: ${{ inputs.docs-dir }}
+        BASE_URL: ${{ inputs.base-url }}
+        BRANCH: ${{ inputs.publish-branch || github.event.repository.default_branch }}
+        COMMIT: ${{ inputs.commit }}
+        DIR: ${{ steps.collect.outputs.dir }}
+        GH_TOKEN: ${{ inputs.github-token }}
+      run: |
+        set -euo pipefail
+        cccc="$GITHUB_ACTION_PATH/skills/ch-ch-changes/scripts/cccc.js"
+        if [ -z "$BRANCH" ]; then
+          BRANCH="$(gh repo view "$GITHUB_REPOSITORY" --json defaultBranchRef -q .defaultBranchRef.name)"
+        fi
+        if [ "$COMMIT" = "true" ]; then
+          # A release run sits on the tag. Publish on top of the branch tip instead.
+          # .ch-ch-changes/ is untracked, so it survives the checkout.
+          git fetch --no-tags origin "$BRANCH"
+          git checkout -q -f FETCH_HEAD
+        fi
+        node "$cccc" feed --episodes .ch-ch-changes --docs "$DOCS" ${BASE_URL:+--base-url "$BASE_URL"}
+        base="${BASE_URL:-https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/}"
+        echo "feed=${base%/}/feed.xml" >> "$GITHUB_OUTPUT"
+        if [ "$COMMIT" = "true" ]; then
+          title="$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1])).title)' "$DIR/episode.json")"
+          git add "$DOCS"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "New episode: $title"
+          git push origin "HEAD:$BRANCH"
+        fi
